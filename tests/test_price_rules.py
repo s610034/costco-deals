@@ -27,5 +27,25 @@ class PriceRules(unittest.TestCase):
         self.assertEqual(len(bad), 2)  # 第一筆算術自洽（1574-395=1179），不變式抓不到，靠爬蟲規則與官網比對把關
 
 
+class GotoHomeTest(unittest.TestCase):
+    def _run(self, fail_times):
+        import verify_prices as v
+        calls = []
+        class P:
+            def goto(self, *a, **k):
+                calls.append(1)
+                if len(calls) <= fail_times: raise Exception("Page.goto: Timeout 30000ms exceeded.")
+        orig = v.time.sleep; v.time.sleep = lambda s: None
+        try: v.goto_home(P())
+        finally: v.time.sleep = orig
+        return len(calls)
+
+    def test_retries_then_succeeds(self):
+        self.assertEqual(self._run(2), 3)
+
+    def test_raises_after_attempts(self):
+        with self.assertRaises(Exception): self._run(99)
+
+
 if __name__ == "__main__":
     unittest.main()

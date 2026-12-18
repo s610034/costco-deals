@@ -393,7 +393,8 @@ def run():
     print(f"✅ 完成！顯示 {len(products_30d)} 項（30天合併），本次新抓 {len(new_products)} 項，耗時 {elapsed} 秒")
     print(f"🌐 {PAGE_URL}")
     print(f"{'='*52}\n")
-    return True
+    # 部署失敗時回傳 False：結束碼非 0，日誌/排程才看得出週報其實沒上線（資料與推播已完成，故不重跑）
+    return bool(deployed)
 
 
 if __name__ == "__main__":

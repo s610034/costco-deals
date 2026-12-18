@@ -33,7 +33,7 @@ def get_stats():
 
 def batch_verify(batch_size: int = 50):
     from playwright.sync_api import sync_playwright
-    from verify_prices import verify_product_price
+    from verify_prices import verify_product_price, goto_home
 
     global _pipeline_lock
     _pipeline_lock = acquire_pipeline_lock(wait_seconds=600)
@@ -82,7 +82,7 @@ def batch_verify(batch_size: int = 50):
         browser = p.chromium.launch(headless=True)
         ctx = browser.new_context(user_agent=UA, locale="zh-TW")
         page = ctx.new_page()
-        page.goto("https://www.costco.com.tw/", wait_until="domcontentloaded", timeout=20000)
+        goto_home(page)
         time.sleep(1)
         try:
             btn = page.query_selector("button:has-text('同意')")

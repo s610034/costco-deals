@@ -260,7 +260,7 @@ if __name__ == "__main__":
         browser = pw.chromium.launch(headless=True)
         ctx = browser.new_context(user_agent=UA, locale="zh-TW")
         page = ctx.new_page()
-        page.goto("https://www.costco.com.tw/", wait_until="domcontentloaded", timeout=20000)
+        goto_home(page)
         time.sleep(1)
         try:
             btn = page.query_selector("button:has-text('同意')")
@@ -279,6 +279,21 @@ if __name__ == "__main__":
                 print("  找不到")
 
         browser.close()
+
+
+def goto_home(page, attempts: int = 3):
+    """開官網首頁；暫時性逾時（2026-12-09、12-17 Hermes 補原價因此整支崩潰）退避後重試。"""
+    last = None
+    for n in range(attempts):
+        try:
+            page.goto("https://www.costco.com.tw/", wait_until="domcontentloaded", timeout=30000)
+            return
+        except Exception as e:
+            last = e
+            print(f"  ⚠️ 開首頁失敗（{n + 1}/{attempts}）：{str(e).splitlines()[0][:120]}")
+            if n < attempts - 1:
+                time.sleep(10 * (n + 1))
+    raise last
 
 
 def check_price_invariants(products: List[Dict]):
