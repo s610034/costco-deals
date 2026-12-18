@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from config import load_env
 load_env()
 
-from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
+from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout, Error as PWError
 
 BASE = "https://www.costco.com.tw"
 UA   = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -108,13 +108,14 @@ def get_all_category_urls(page) -> list:
     return filtered
 
 
+MAX_CONSECUTIVE_FAIL = 5
+
+
 def scrape_category(page, cat_url: str, cat_name: str, main_cat: str) -> list:
     """爬取一個分類頁面的所有商品"""
-    try:
-        page.goto(cat_url, wait_until="domcontentloaded", timeout=20000)
-        time.sleep(2)
-    except PWTimeout:
-        return []
+    # 逾時／導向中斷一律往外丟，由 scrape_with_retry 換新分頁重試
+    page.goto(cat_url, wait_until="domcontentloaded", timeout=20000)
+    time.sleep(2)
 
     # 捲動觸發懶載入
     page.evaluate("window.scrollTo(0, 300)")
@@ -175,6 +176,25 @@ def scrape_category(page, cat_url: str, cat_name: str, main_cat: str) -> list:
     return products
 
 
+def scrape_with_retry(ctx, cat_url: str, cat_name: str, main_cat: str, attempts: int = 2):
+    """
+    每次嘗試都用全新分頁：逾時的舊分頁仍有導向在背景進行，沿用會打斷下一個分類的
+    goto（2026-11-30 整支爬蟲因此在第 18 個分類崩潰）。
+    回傳 (商品清單, None)；全部嘗試失敗回傳 (None, 最後的例外)。
+    """
+    last_err = None
+    for n in range(1, attempts + 1):
+        page = ctx.new_page()
+        try:
+            return scrape_category(page, cat_url, cat_name, main_cat), None
+        except PWError as e:  # PWTimeout 是它的子類別
+            last_err = e
+            log(f"  ⚠️ 第 {n}/{attempts} 次爬取失敗：{str(e).splitlines()[0][:160]}")
+        finally:
+            page.close()
+    return None, last_err
+
+
 def crawl_all(categories: list, test_mode: bool = False, resume: bool = False) -> dict:
     """主爬蟲流程"""
     from database import init_db, upsert_master, get_master_count, acquire_pipeline_lock
@@ -207,7 +227,8 @@ def crawl_all(categories: list, test_mode: bool = False, resume: bool = False) -
         with open(STATE_FILE, "w") as f:
             json.dump({"done": [], "updated": str(datetime.datetime.now())}, f)
 
-    stats = {"total_products": 0, "total_new_master": 0, "cats_done": 0, "cats_skip": 0}
+    stats = {"total_products": 0, "total_new_master": 0, "cats_done": 0, "cats_skip": 0, "cats_fail": 0}
+    consecutive_fail = 0
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
@@ -237,7 +258,16 @@ def crawl_all(categories: list, test_mode: bool = False, resume: bool = False) -
 
             log(f"\n[{i+1}/{len(all_cats)}] 📂 {cat_name}（{main_cat}）{cat_url}")
 
-            products = scrape_category(page, cat_url, cat_name, main_cat)
+            products, err = scrape_with_retry(ctx, cat_url, cat_name, main_cat)
+            if err is not None:
+                # 失敗分類不記入 done，--resume 會重爬
+                stats["cats_fail"] += 1
+                consecutive_fail += 1
+                if consecutive_fail >= MAX_CONSECUTIVE_FAIL:
+                    # 連續失敗代表網路或網站整體異常：丟出原始錯誤，讓 wrapper 判斷是否重試
+                    raise err
+                continue
+            consecutive_fail = 0
             log(f"  → {len(products)} 個商品")
 
             if products:
@@ -282,11 +312,15 @@ def crawl_all(categories: list, test_mode: bool = False, resume: bool = False) -
     end_master = get_master_count()
     log(f"\n{'='*55}")
     log(f"✅ 爬取完成！")
-    log(f"   處理分類：{stats['cats_done']} 個（跳過：{stats['cats_skip']}）")
+    log(f"   處理分類：{stats['cats_done']} 個（跳過：{stats['cats_skip']}，失敗：{stats['cats_fail']}）")
     log(f"   掃描商品：{stats['total_products']} 筆（分類頁面上看到的總數）")
     log(f"   寫入 DB：{stats['total_new_master']} 筆 upsert 到 products_master")
     log(f"   其中全新商品：{end_master - start_master} 個（其餘 {stats['total_new_master'] - (end_master - start_master)} 筆為既有商品資料更新）")
     log(f"   master 總數：{end_master} 個")
+
+    attempted = stats["cats_done"] + stats["cats_fail"]
+    if attempted and stats["cats_fail"] > max(5, attempted * 0.1):
+        raise RuntimeError(f"分類爬取失敗過多：{stats['cats_fail']}/{attempted}")
 
     return stats
 
