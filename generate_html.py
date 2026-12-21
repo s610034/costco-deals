@@ -6,6 +6,16 @@ import json, os, datetime, re, hashlib, html as _html
 from typing import List, Dict
 
 
+
+def sighting_original_price(d: dict):
+    """現場目擊卡的原價。只有「特價」沒有原價/折扣時，原價未知，回傳 None（只顯示現場價）。
+    舊寫法 (特價 + 折扣 or 0) 在折扣缺漏時會得到 特價+0 = 特價，網站就顯示「$299 → $299」。"""
+    if d.get("原價"):
+        return d["原價"]
+    if d.get("特價") and d.get("折扣"):
+        return d["特價"] + d["折扣"]
+    return None
+
 def _esc(s) -> str:
     """HTML escape：所有插進 HTML 內文/屬性的外部資料（商品名稱/連結/情報標題等，
     可能來自 daybuy/PTT/OCR 這些非官方來源）都要過這層，避免儲存型 XSS。"""
@@ -141,6 +151,9 @@ def parse_period_end(period: str):
     import re as _re, datetime as _dt
     if not period:
         return None
+    # daybuy 手動確認資料用點號（2026.12.07~2026.12.20），先轉成斜線格式再解析；
+    # 舊邏輯解析不到結束日，已過期的卡片會一直留在網站上（2026-12-21 麒麟冰結氣泡芒果）
+    period = _re.sub(r"(\d{4})\.(\d{1,2})\.(\d{1,2})", r"\1/\2/\3", period)
     tail = period.replace("~", "-").split("-")[-1].strip()
     m = _re.search(r"(?:(\d{4})/)?(\d{1,2})/(\d{1,2})(?:\(.*?\))?\s*$", tail)
     if not m:
@@ -161,6 +174,46 @@ def parse_period_end(period: str):
         except ValueError:
             pass
     return min(candidates, key=lambda dd: abs((dd - today).days)) if candidates else None
+
+
+def sighting_deal_is_fresh(d: dict, fetched, today=None) -> bool:
+    """現場目擊（價牌照片）是否還有效。舊邏輯只看「抓取時間」，不看照片本身多舊，
+    結果 91 天前（2026-09）、42 天前的價牌被當成現場價掛在網站上。
+    規則：有期限 → 期限(含當天)未過才有效；沒期限 → 照片日期(檔名 YYMMDD)距抓取日 <= 14 天；
+    都判斷不出來才保留（不因資料缺漏誤砍）。"""
+    import re as _re, datetime as _dt
+    today = today or _dt.date.today()
+    fetched = fetched if isinstance(fetched, _dt.date) else today
+    lim = (d.get("期限") or "").strip()
+    m = _re.match(r"^(?:(\d{4})/)?(\d{1,2})/(\d{1,2})$", lim)
+    if m:
+        y, mo, dd = m.group(1), int(m.group(2)), int(m.group(3))
+        cands = []
+        for yy in ([int(y)] if y else [fetched.year - 1, fetched.year, fetched.year + 1]):
+            try:
+                cands.append(_dt.date(yy, mo, dd))
+            except ValueError:
+                pass
+        if cands:
+            end = min(cands, key=lambda x: abs((x - fetched).days))
+            return end >= today
+    mp = _re.search(r"_(\d{6})_", d.get("照片URL", "") or "")
+    if mp:
+        try:
+            pd = _dt.datetime.strptime(mp.group(1), "%y%m%d").date()
+            return (fetched - pd).days <= 14
+        except ValueError:
+            pass
+    return True
+
+
+def needs_price_check(p: dict) -> bool:
+    """非官網來源（daybuy/PTT）、沒有折扣金額可核對，且售價不到原價 45%：
+    常見成因是把「每罐單價」「單件價」當成整組售價（麒麟 $33、GUM $90）。標「價格待確認」，不猜、不改價。"""
+    if p.get("資料來源") not in ("daybuy", "ptt", ""):
+        return False
+    o, s_, d = p.get("原價"), p.get("折扣後售價"), p.get("折扣金額")
+    return bool(o and s_ and not d and s_ < o * 0.45)
 
 
 def classify_product(name: str) -> str:
@@ -229,13 +282,17 @@ def generate_html(products: List[Dict], output_path: str) -> str:
                 _payload = json.load(_pf)
             _fetched = _payload.get("fetched_at", "")
             _fresh = True
+            _fetched_date = None
             try:
-                _fresh = (datetime.datetime.now() - datetime.datetime.fromisoformat(_fetched)).days <= 8
+                _fetched_dt = datetime.datetime.fromisoformat(_fetched)
+                _fetched_date = _fetched_dt.date()
+                _fresh = (datetime.datetime.now() - _fetched_dt).days <= 8
             except Exception:
                 pass
             _deals = [d for d in _payload.get("deals", [])
                       if _fresh and d.get("商品編號") and not d.get("照片錯位")
-                      and (d.get("特價") or d.get("折扣"))]
+                      and (d.get("特價") or d.get("折扣"))
+                      and sighting_deal_is_fresh(d, _fetched_date)]
             # 官網商品圖（master 有就用，沒有就用價牌照）
             import sqlite3 as _sq
             _mc = _sq.connect(os.path.join(base_dir, "data", "costco_history.db"), timeout=30)
@@ -254,7 +311,7 @@ def generate_html(products: List[Dict], output_path: str) -> str:
                         _main_by_code[_dc]["_現場價標"] = f"🏪 現場 ${int(_sp):,}"
                         _tagged += 1
                     continue
-                _orig = d.get("原價") or ((d.get("特價") or 0) + (d.get("折扣") or 0) or None)
+                _orig = sighting_original_price(d)
                 _pct = round(d["折扣"] / _orig * 100, 1) if d.get("折扣") and _orig else None
                 products.append({
                     "商品名稱": d.get("商品名稱", ""),
@@ -466,6 +523,8 @@ def generate_html(products: List[Dict], output_path: str) -> str:
                 sighting_tag_html = '<span class="sighting-live-tag" title="價格來自賣場價牌照片（點💬看原文照片）">🏪 現場特價目擊</span>'
             elif p.get("_現場價標"):
                 sighting_tag_html = f'<span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">{p["_現場價標"]}</span>'
+            if needs_price_check(p):
+                sighting_tag_html += '<span class="sighting-live-tag" style="background:#fee2e2;color:#991b1b" title="來源價格未經官網驗證，售價可能是單件價或單位價">⚠️ 價格待確認</span>'
             all_cards_html += f'''<div class="card" id="{card_id}" data-cat="{actual_cat_id}" data-deal="{deal_val}">
   <a href="{_esc_url(link)}" target="_blank" rel="noopener" class="card-link">
     <div class="card-img">{img_html}{badge_html}{src_icon}</div>
