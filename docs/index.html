@@ -127,7 +127,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
 </style>
 <script>
   // 版本控制：每次部署時更新，強制瀏覽器重新載入
-  const BUILD_TIME = '20261221092912';
+  const BUILD_TIME = '20261221110755';
   const stored = localStorage.getItem('costco_build');
   if (stored && stored !== BUILD_TIME) {
     localStorage.setItem('costco_build', BUILD_TIME);
@@ -142,7 +142,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
   <div class="header-row">
     <h1>🛒 好市多折扣週報</h1>
     <span class="meta">📅 2026/12/21（12/21～12/27）</span>
-    <span class="total">共 270 項</span>
+    <span class="total">共 262 項</span>
     <div class="login-wrap">
       <button class="login-btn" id="loginToggleBtn" onclick="toggleLogin()">🔐 登入</button>
       <div class="editor-menu" id="editorMenu">
@@ -154,9 +154,9 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     </div>
   </div>
   <div class="header-filters">
-  <button class="hf-btn hf-all active" onclick="dealFilter('all',this)">全部 <span>270</span></button>
-  <button class="hf-btn hf-hot" onclick="dealFilter('hotbuys',this)">⏰ 限時優惠 <span>36</span></button>
-  <button class="hf-btn hf-coup" onclick="dealFilter('coupon',this)">🏷️ 精選優惠 <span>234</span></button>
+  <button class="hf-btn hf-all active" onclick="dealFilter('all',this)">全部 <span>262</span></button>
+  <button class="hf-btn hf-hot" onclick="dealFilter('hotbuys',this)">⏰ 限時優惠 <span>33</span></button>
+  <button class="hf-btn hf-coup" onclick="dealFilter('coupon',this)">🏷️ 精選優惠 <span>229</span></button>
   
 </div>
 </header>
@@ -233,16 +233,16 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
 
 
 <div class="tabs-wrap">
-<button class="tab active" data-catid="all" onclick="catFilter('all',this)">🏠 全部 <span class="tab-count">270</span></button>
+<button class="tab active" data-catid="all" onclick="catFilter('all',this)">🏠 全部 <span class="tab-count">262</span></button>
 <button class="tab" data-catid="__寵物用品" onclick="catFilter('__寵物用品',this)">🐾 寵物用品 <span class="tab-count">4</span></button>
-<button class="tab" data-catid="__食品飲料" onclick="catFilter('__食品飲料',this)">🍱 食品飲料 <span class="tab-count">59</span></button>
+<button class="tab" data-catid="__食品飲料" onclick="catFilter('__食品飲料',this)">🍱 食品飲料 <span class="tab-count">54</span></button>
 <button class="tab" data-catid="__保健美妝" onclick="catFilter('__保健美妝',this)">🧴 保健美妝 <span class="tab-count">11</span></button>
 <button class="tab" data-catid="__家電_3C" onclick="catFilter('__家電_3C',this)">📺 家電 3C <span class="tab-count">19</span></button>
 <button class="tab" data-catid="__生活用品" onclick="catFilter('__生活用品',this)">🏠 生活用品 <span class="tab-count">16</span></button>
 <button class="tab" data-catid="__服飾寢具" onclick="catFilter('__服飾寢具',this)">👕 服飾寢具 <span class="tab-count">24</span></button>
 <button class="tab" data-catid="__玩具育兒" onclick="catFilter('__玩具育兒',this)">🧸 玩具育兒 <span class="tab-count">4</span></button>
 <button class="tab" data-catid="___運動戶外" onclick="catFilter('___運動戶外',this)">🏋️ 運動戶外 <span class="tab-count">4</span></button>
-<button class="tab" data-catid="__其他" onclick="catFilter('__其他',this)">📦 其他 <span class="tab-count">129</span></button>
+<button class="tab" data-catid="__其他" onclick="catFilter('__其他',this)">📦 其他 <span class="tab-count">126</span></button>
 </div>
 
 <div class="search-wrap">
@@ -274,7 +274,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h00/h89/67579112652830.jpg" alt="Cat&#x27;s Best 凱優黑標凝結木屑砂 強效除臭 2.5公斤 X 4入" loading="lazy" onerror="this.style.display='none'"><div class="badge">-19.3%</div></div>
     <div class="card-body">
       <p class="card-name">Cat&#x27;s Best 凱優黑標凝結木屑砂 強效除臭 2.5公斤 X 4入</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $669</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -426,7 +426,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/ha4/hda/87394602778654.jpg" alt="Schiff MegaRed 精萃磷蝦油Omega-3軟膠囊(食品) 80粒" loading="lazy" onerror="this.style.display='none'"><div class="badge">-19.7%</div></div>
     <div class="card-body">
       <p class="card-name">Schiff MegaRed 精萃磷蝦油Omega-3軟膠囊(食品) 80粒</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $1,029</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -502,7 +502,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h94/haf/507675075248158.jpg" alt="歌帝梵 X 玩具總動員 醇享綜合巧克力手提鐵盒 雙入組 205公克" loading="lazy" onerror="this.style.display='none'"><div class="badge">-19.4%</div></div>
     <div class="card-body">
       <p class="card-name">歌帝梵 X 玩具總動員 醇享綜合巧克力手提鐵盒 雙入組 205公克</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $719</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       <p class="deal-period">📅 2026/12/21(一)-2027/01/17</p>
       <div class="card-price">
@@ -521,7 +521,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h4f/h30/15595251892254.jpg" alt="威德 雙茶花速崩錠 210錠" loading="lazy" onerror="this.style.display='none'"><div class="badge">-19.4%</div></div>
     <div class="card-body">
       <p class="card-name">威德 雙茶花速崩錠 210錠</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $719</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -749,7 +749,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h39/h48/263832345378846.jpg" alt="麥提莎 麥芽脆心牛奶巧克力分享包 528公克" loading="lazy" onerror="this.style.display='none'"><div class="badge">-20.0%</div></div>
     <div class="card-body">
       <p class="card-name">麥提莎 麥芽脆心牛奶巧克力分享包 528公克</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $369</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       <p class="deal-period">📅 2026/12/21(一)-2027/01/17</p>
       <div class="card-price">
@@ -787,7 +787,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/he8/hf8/400800568082462.jpg" alt="老協珍 冷凍芋泥鴨球 440公克" loading="lazy" onerror="this.style.display='none'"><div class="badge">-17.3%</div></div>
     <div class="card-body">
       <p class="card-name">老協珍 冷凍芋泥鴨球 440公克</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $399</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       <p class="deal-period">📅 2026/12/21(一)-2027/01/17</p>
       <div class="card-price">
@@ -839,31 +839,12 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
   <button class="change-cat-btn" onclick="openCatModal('p_772027','__食品飲料','Frey 綜合瑞士巧克力球 旋轉木馬款音樂鐵盒 380公克','https://www.costco.com.tw/Food-Dining/Snacks/Candies-Chocolates/Frey-Assorted-Chocolate-Carousel-Music-Tin-380-g/p/772027')" title="修改分類（需登入）">✏️</button>
   
 </div>
-<div class="card" id="p_136222" data-cat="__食品飲料" data-deal="hotbuys">
-  <a href="https://www.costco.com.tw/p/136222" target="_blank" rel="noopener" class="card-link">
-    <div class="card-img"><img src="https://www.daybuy.tw/wp-content/uploads/2026/09/LINE_ALBUM_隱藏優惠_260921_25.jpg" alt="HEINEKEN 海尼根生啤酒" loading="lazy" onerror="this.style.display='none'"><div class="badge">-15.9</div><a class="src-icon" href="https://www.daybuy.tw/costco/290420/" target="_blank" onclick="event.stopPropagation()" title="daybuy 情報">📰</a></div>
-    <div class="card-body">
-      <p class="card-name">HEINEKEN 海尼根生啤酒</p>
-      <span class="deal-type-badge badge-hot">⏰ 限時優惠</span><span class="deal-type-badge badge-hidden" title="人工confirm的賣場隱藏優惠，折扣可能隨時異動">🏪 賣場隱藏</span><span class="sighting-live-tag" title="價格來自賣場價牌照片（點💬看原文照片）">🏪 現場特價目擊</span>
-      
-      
-      <div class="card-price">
-        <span class="orig">$629</span><span class='arrow'>→</span>
-        <span class="sale">$529</span>
-      </div>
-      <p class="card-save">省 $100</p>
-      
-    </div>
-  </a>
-  <button class="change-cat-btn" onclick="openCatModal('p_136222','__食品飲料','HEINEKEN 海尼根生啤酒','https://www.costco.com.tw/p/136222')" title="修改分類（需登入）">✏️</button>
-  <a class="daybuy-link official-link" href="https://www.costco.com.tw/p/136222" target="_blank" onclick="event.stopPropagation()">🛒 好市多官網</a><a class="daybuy-link" href="https://www.daybuy.tw/costco/290420/" target="_blank" onclick="event.stopPropagation()">📰 daybuy 情報頁</a>
-</div>
 <div class="card" id="p_117499" data-cat="__食品飲料" data-deal="coupon">
   <a href="https://www.costco.com.tw/Food-Dining/Snacks/Nuts-Jerky/Kabukiage-Mix-Rice-Crackers-22-g-X-30-Pack/p/117499" target="_blank" rel="noopener" class="card-link">
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/hfd/ha2/256217478922270.jpg" alt="歌舞伎揚 綜合米菓 22公克 X 30入" loading="lazy" onerror="this.style.display='none'"><div class="badge">-19.8%</div></div>
     <div class="card-body">
       <p class="card-name">歌舞伎揚 綜合米菓 22公克 X 30入</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $369</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -920,7 +901,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h8a/h9c/488032647249950.jpg" alt="格力高 杏仁果效果 無糖杏仁果飲 200毫升 X 12入" loading="lazy" onerror="this.style.display='none'"><div class="badge">-21.1%</div></div>
     <div class="card-body">
       <p class="card-name">格力高 杏仁果效果 無糖杏仁果飲 200毫升 X 12入</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $255</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -958,7 +939,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h88/h67/452308877017118.jpg" alt="CJ 冷凍韓式雜菜拌粉絲 295公克 X 4入" loading="lazy" onerror="this.style.display='none'"><div class="badge">-18.2%</div><a class="src-icon" href="https://www.daybuy.tw/costco/31605/" target="_blank" onclick="event.stopPropagation()" title="daybuy 情報">📰</a></div>
     <div class="card-body">
       <p class="card-name">CJ 冷凍韓式雜菜拌粉絲 295公克 X 4入</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $299</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -1015,7 +996,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/hbb/h5a/502266564706334.jpg" alt="Chocovia 胡桃鉗造型綜合巧克力 630公克" loading="lazy" onerror="this.style.display='none'"><div class="badge">-18.6%</div></div>
     <div class="card-body">
       <p class="card-name">Chocovia 胡桃鉗造型綜合巧克力 630公克</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $319</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -1034,7 +1015,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h59/hf7/223926832070686.jpg" alt="益齒達 潔淨無糖口香糖 薄荷口味 92.4公克 X 4入" loading="lazy" onerror="this.style.display='none'"><div class="badge">-19.0%</div></div>
     <div class="card-body">
       <p class="card-name">益齒達 潔淨無糖口香糖 薄荷口味 92.4公克 X 4入</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $295</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -1053,7 +1034,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h63/h76/30056564883486.jpg" alt="Ocean Spray 100% 蔓越莓綜合果汁 250毫升 X 18入" loading="lazy" onerror="this.style.display='none'"><div class="badge">-17.5%</div></div>
     <div class="card-body">
       <p class="card-name">Ocean Spray 100% 蔓越莓綜合果汁 250毫升 X 18入</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $279</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -1067,31 +1048,12 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
   <button class="change-cat-btn" onclick="openCatModal('p_126581','__食品飲料','Ocean Spray 100% 蔓越莓綜合果汁 250毫升 X 18入','https://www.costco.com.tw/Ocean-Spray/Ocean-Spray-100-Cranberry-Juice-250-ml-X-18-Pack/p/126581')" title="修改分類（需登入）">✏️</button>
   
 </div>
-<div class="card" id="p_131467" data-cat="__食品飲料" data-deal="coupon">
-  <a href="https://www.costco.com.tw/p/131467" target="_blank" rel="noopener" class="card-link">
-    <div class="card-img"><img src="https://www.daybuy.tw/wp-content/uploads/2021/04/20261209_014457707_iOS.jpg?v=1796811552" alt="五木 擔仔麵 144公克 X 6入" loading="lazy" onerror="this.style.display='none'"><div class="badge">-19.5%</div><a class="src-icon" href="https://www.daybuy.tw/costco/32121/" target="_blank" onclick="event.stopPropagation()" title="daybuy 情報">📰</a></div>
-    <div class="card-body">
-      <p class="card-name">五木 擔仔麵 144公克 X 6入</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="deal-type-badge badge-hidden" title="人工confirm的賣場隱藏優惠，折扣可能隨時異動">🏪 賣場隱藏</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $259</span>
-      
-      <p class="deal-period">📅 2026.12.07~2026.12.20<span class="confirm-date-hint" title="此折扣為人工confirm的暫時性資料，僅代表12/14當時確認狀態，可能已變動">🕐 12/14確認</span></p>
-      <div class="card-price">
-        <span class="orig">$359</span><span class='arrow'>→</span>
-        <span class="sale">$289</span>
-      </div>
-      <p class="card-save">省 $70</p>
-      <p class="history">🕐 距上次折扣 7 天</p>
-    </div>
-  </a>
-  <button class="change-cat-btn" onclick="openCatModal('p_131467','__食品飲料','五木 擔仔麵 144公克 X 6入','https://www.costco.com.tw/p/131467')" title="修改分類（需登入）">✏️</button>
-  <a class="daybuy-link official-link" href="https://www.costco.com.tw/p/131467" target="_blank" onclick="event.stopPropagation()">🛒 好市多官網</a><a class="daybuy-link" href="https://www.daybuy.tw/costco/32121/" target="_blank" onclick="event.stopPropagation()">📰 daybuy 情報頁</a>
-</div>
 <div class="card" id="p_132570" data-cat="__食品飲料" data-deal="coupon">
   <a href="https://www.costco.com.tw/Food-Dining/Groceries/Cooking-Oil-Sauces/Mizkan-Yuzu-Ponzu-Citrus-Seasoned-Soy-Sauce-1-L/p/132570" target="_blank" rel="noopener" class="card-link">
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h8e/h16/132368160358430.jpg" alt="味滋康 果香柚子醋醬汁 1公升" loading="lazy" onerror="this.style.display='none'"><div class="badge">-19.5%</div></div>
     <div class="card-body">
       <p class="card-name">味滋康 果香柚子醋醬汁 1公升</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $269</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -1105,31 +1067,12 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
   <button class="change-cat-btn" onclick="openCatModal('p_132570','__食品飲料','味滋康 果香柚子醋醬汁 1公升','https://www.costco.com.tw/Food-Dining/Groceries/Cooking-Oil-Sauces/Mizkan-Yuzu-Ponzu-Citrus-Seasoned-Soy-Sauce-1-L/p/132570')" title="修改分類（需登入）">✏️</button>
   
 </div>
-<div class="card" id="p_148852" data-cat="__食品飲料" data-deal="coupon">
-  <a href="https://www.daybuy.tw/costco/36889/" target="_blank" rel="noopener" class="card-link">
-    <div class="card-img"><img src="https://www.daybuy.tw/wp-content/uploads/2011/07/20261120_014732166_iOS.jpg?v=1795160431" alt="雀巢美祿 高鈣可可麥芽牛奶 198毫升 X 24入" loading="lazy" onerror="this.style.display='none'"><div class="badge">-20.6%</div><a class="src-icon" href="https://www.daybuy.tw/costco/36889/" target="_blank" onclick="event.stopPropagation()" title="daybuy 情報">📰</a></div>
-    <div class="card-body">
-      <p class="card-name">雀巢美祿 高鈣可可麥芽牛奶 198毫升 X 24入</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="deal-type-badge badge-hidden" title="人工confirm的賣場隱藏優惠，折扣可能隨時異動">🏪 賣場隱藏</span>
-      
-      <p class="deal-period">📅 2026.10.30~2026.11.22<span class="confirm-date-hint" title="此折扣為人工confirm的暫時性資料，僅代表11/23當時確認狀態，可能已變動">🕐 11/23確認</span></p>
-      <div class="card-price">
-        <span class="orig">$339</span><span class='arrow'>→</span>
-        <span class="sale">$269</span>
-      </div>
-      <p class="card-save">省 $70</p>
-      <p class="history">🕐 距上次折扣 28 天</p>
-    </div>
-  </a>
-  <button class="change-cat-btn" onclick="openCatModal('p_148852','__食品飲料','雀巢美祿 高鈣可可麥芽牛奶 198毫升 X 24入','https://www.daybuy.tw/costco/36889/')" title="修改分類（需登入）">✏️</button>
-  <a class="daybuy-link official-link" href="https://www.costco.com.tw/p/148852" target="_blank" onclick="event.stopPropagation()">🛒 好市多官網</a><a class="daybuy-link" href="https://www.daybuy.tw/costco/36889/" target="_blank" onclick="event.stopPropagation()">📰 daybuy 情報頁</a>
-</div>
 <div class="card" id="p_157231" data-cat="__食品飲料" data-deal="coupon">
   <a href="https://www.costco.com.tw/Food-Dining/Groceries/Rice-Noodles/Weilih-Cilantro-Beef-Flavor-Instant-Noodle-110-g-X-12-Pack/p/157231" target="_blank" rel="noopener" class="card-link">
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/haa/h16/401755895922718.jpg" alt="維力 香菜牛肉風味麵 110公克 X 12入" loading="lazy" onerror="this.style.display='none'"><div class="badge">-18.5%</div></div>
     <div class="card-body">
       <p class="card-name">維力 香菜牛肉風味麵 110公克 X 12入</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $279</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -1262,7 +1205,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/hb5/h4a/69176989515806.jpg" alt="科克蘭 鹽烤夏威夷果仁 680公克" loading="lazy" onerror="this.style.display='none'"><div class="badge">-9.5%</div></div>
     <div class="card-body">
       <p class="card-name">科克蘭 鹽烤夏威夷果仁 680公克</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $539</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -1281,7 +1224,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/ha1/h1c/138087515095070.jpg" alt="卡迪那 豌豆脆片 原味 80公克 X 10包" loading="lazy" onerror="this.style.display='none'"><div class="badge">-16.7%</div></div>
     <div class="card-body">
       <p class="card-name">卡迪那 豌豆脆片 原味 80公克 X 10包</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $239</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       <p class="deal-period">📅 2026/12/21(一)-2027/01/17</p>
       <div class="card-price">
@@ -1300,7 +1243,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h53/hbc/325606367297566.jpg" alt="MY MOTTO 提拉米蘇風味威化餅 30公克 X 20包" loading="lazy" onerror="this.style.display='none'"><div class="badge">-18.2%</div></div>
     <div class="card-body">
       <p class="card-name">MY MOTTO 提拉米蘇風味威化餅 30公克 X 20包</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $239</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       <p class="deal-period">📅 2026/12/21(一)-2027/01/17</p>
       <div class="card-price">
@@ -1319,7 +1262,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h20/h1a/434799001403422.jpg" alt="Kewpie 焙煎胡麻醬１公升" loading="lazy" onerror="this.style.display='none'"><div class="badge">-26.2%</div></div>
     <div class="card-body">
       <p class="card-name">Kewpie 焙煎胡麻醬１公升</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $139</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       <p class="deal-period">📅 2026/12/21(一)-2027/01/17</p>
       <div class="card-price">
@@ -1357,7 +1300,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/hab/h03/79975394115614.webp" alt="New Choice 摩卡咖啡脆捲 1公斤" loading="lazy" onerror="this.style.display='none'"><div class="badge">-18.7%</div></div>
     <div class="card-body">
       <p class="card-name">New Choice 摩卡咖啡脆捲 1公斤</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $215</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -1395,7 +1338,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h9e/h30/415897099272222.jpg" alt="湖池屋 酸叭姆久平切洋芋片 清爽梅子口味 550 公克" loading="lazy" onerror="this.style.display='none'"><div class="badge">-17.5%</div></div>
     <div class="card-body">
       <p class="card-name">湖池屋 酸叭姆久平切洋芋片 清爽梅子口味 550 公克</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $158</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -1408,44 +1351,6 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
   </a>
   <button class="change-cat-btn" onclick="openCatModal('p_1111713','__食品飲料','湖池屋 酸叭姆久平切洋芋片 清爽梅子口味 550 公克','https://www.costco.com.tw/Food-Dining/Snacks/Cookies-Chips/Koikeya-Suppa-Mucho-Potato-Chips-Ume-Plum-Flavor-550-g/p/1111713')" title="修改分類（需登入）">✏️</button>
   
-</div>
-<div class="card" id="p_162502" data-cat="__食品飲料" data-deal="hotbuys">
-  <a href="https://www.costco.com.tw/p/162502" target="_blank" rel="noopener" class="card-link">
-    <div class="card-img"><img src="https://www.daybuy.tw/wp-content/uploads/2026/10/LINE_ALBUM_隱藏優惠_261012_60.jpg" alt="起司巧巴達麵包6入" loading="lazy" onerror="this.style.display='none'"><div class="badge">-14.9</div><a class="src-icon" href="https://www.daybuy.tw/costco/290420/" target="_blank" onclick="event.stopPropagation()" title="daybuy 情報">📰</a></div>
-    <div class="card-body">
-      <p class="card-name">起司巧巴達麵包6入</p>
-      <span class="deal-type-badge badge-hot">⏰ 限時優惠</span><span class="deal-type-badge badge-hidden" title="人工confirm的賣場隱藏優惠，折扣可能隨時異動">🏪 賣場隱藏</span><span class="sighting-live-tag" title="價格來自賣場價牌照片（點💬看原文照片）">🏪 現場特價目擊</span>
-      
-      
-      <div class="card-price">
-        <span class="orig">$269</span><span class='arrow'>→</span>
-        <span class="sale">$229</span>
-      </div>
-      <p class="card-save">省 $40</p>
-      
-    </div>
-  </a>
-  <button class="change-cat-btn" onclick="openCatModal('p_162502','__食品飲料','起司巧巴達麵包6入','https://www.costco.com.tw/p/162502')" title="修改分類（需登入）">✏️</button>
-  <a class="daybuy-link official-link" href="https://www.costco.com.tw/p/162502" target="_blank" onclick="event.stopPropagation()">🛒 好市多官網</a><a class="daybuy-link" href="https://www.daybuy.tw/costco/290420/" target="_blank" onclick="event.stopPropagation()">📰 daybuy 情報頁</a>
-</div>
-<div class="card" id="p_163612" data-cat="__食品飲料" data-deal="coupon">
-  <a href="https://www.costco.com.tw/p/163612" target="_blank" rel="noopener" class="card-link">
-    <div class="card-img"><img src="https://static.daybuy.tw/wp-content/uploads/2026/10/163612_2.jpg" alt="KIRIN 麒麟冰結氣泡芒果" loading="lazy" onerror="this.style.display='none'"><a class="src-icon" href="https://www.daybuy.tw/costco/273801/" target="_blank" onclick="event.stopPropagation()" title="daybuy 情報">📰</a></div>
-    <div class="card-body">
-      <p class="card-name">KIRIN 麒麟冰結氣泡芒果</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="deal-type-badge badge-hidden" title="人工confirm的賣場隱藏優惠，折扣可能隨時異動">🏪 賣場隱藏</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $399</span>
-      
-      <p class="deal-period">📅 2026.12.07~2026.12.20<span class="confirm-date-hint" title="此折扣為人工confirm的暫時性資料，僅代表12/14當時確認狀態，可能已變動">🕐 12/14確認</span></p>
-      <div class="card-price">
-        <span class="orig">$469</span><span class='arrow'>→</span>
-        <span class="sale">$33</span>
-      </div>
-      <p class="card-save"></p>
-      <p class="history">🕐 距上次折扣 7 天</p>
-    </div>
-  </a>
-  <button class="change-cat-btn" onclick="openCatModal('p_163612','__食品飲料','KIRIN 麒麟冰結氣泡芒果','https://www.costco.com.tw/p/163612')" title="修改分類（需登入）">✏️</button>
-  <a class="daybuy-link official-link" href="https://www.costco.com.tw/p/163612" target="_blank" onclick="event.stopPropagation()">🛒 好市多官網</a><a class="daybuy-link" href="https://www.daybuy.tw/costco/273801/" target="_blank" onclick="event.stopPropagation()">📰 daybuy 情報頁</a>
 </div>
 <div class="card" id="p_161458" data-cat="__保健美妝" data-deal="coupon">
   <a href="https://www.daybuy.tw/costco/280951/" target="_blank" rel="noopener" class="card-link">
@@ -1642,7 +1547,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://static.daybuy.tw/wp-content/uploads/2026/11/344212_1.jpg" alt="GUM 牙周護理牙膏" loading="lazy" onerror="this.style.display='none'"><a class="src-icon" href="https://www.daybuy.tw/costco/281003/" target="_blank" onclick="event.stopPropagation()" title="daybuy 情報">📰</a></div>
     <div class="card-body">
       <p class="card-name">GUM 牙周護理牙膏</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="deal-type-badge badge-hidden" title="人工confirm的賣場隱藏優惠，折扣可能隨時異動">🏪 賣場隱藏</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="deal-type-badge badge-hidden" title="人工confirm的賣場隱藏優惠，折扣可能隨時異動">🏪 賣場隱藏</span><span class="sighting-live-tag" style="background:#fee2e2;color:#991b1b" title="來源價格未經官網驗證，售價可能是單件價或單位價">⚠️ 價格待確認</span>
       
       
       <div class="card-price">
@@ -2098,7 +2003,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/hdb/h55/505969191518238.jpg" alt="科克蘭 女軟殼連帽外套" loading="lazy" onerror="this.style.display='none'"><div class="badge">-20.0%</div></div>
     <div class="card-body">
       <p class="card-name">科克蘭 女軟殼連帽外套</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $869</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -2117,7 +2022,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h29/hd7/504931027812382.jpg" alt="Hopeon 旅行壓縮收納袋 3入" loading="lazy" onerror="this.style.display='none'"><div class="badge">-19.1%</div></div>
     <div class="card-body">
       <p class="card-name">Hopeon 旅行壓縮收納袋 3入</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $749</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -2212,7 +2117,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h51/hbc/505969141383198.jpg" alt="風倍清 織物除菌消臭噴霧 高效除臭 370毫升 + 補充包 320毫升 X 4入" loading="lazy" onerror="this.style.display='none'"><div class="badge">-21.7%</div><a class="src-icon" href="https://www.daybuy.tw/costco/153844/" target="_blank" onclick="event.stopPropagation()" title="daybuy 情報">📰</a></div>
     <div class="card-body">
       <p class="card-name">風倍清 織物除菌消臭噴霧 高效除臭 370毫升 + 補充包 320毫升 X 4入</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $349</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       <p class="deal-period">📅 2026/12/21(一)-2027/01/17</p>
       <div class="card-price">
@@ -2250,7 +2155,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h7b/he0/34958971404318.jpg" alt="Reynolds 雷諾茲 保鮮膜 30公分 X 300公尺" loading="lazy" onerror="this.style.display='none'"><div class="badge">-17.5%</div></div>
     <div class="card-body">
       <p class="card-name">Reynolds 雷諾茲 保鮮膜 30公分 X 300公尺</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $269</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -2345,7 +2250,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h5b/h67/422090923868190.jpg" alt="Palladium 女橘標防水鯊齒鞋" loading="lazy" onerror="this.style.display='none'"><div class="badge">-21.0%</div></div>
     <div class="card-body">
       <p class="card-name">Palladium 女橘標防水鯊齒鞋</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $2,199</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -2402,7 +2307,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/he8/he5/527372093489182.jpg" alt="Tommy Hilfiger 男多口袋外套" loading="lazy" onerror="this.style.display='none'"><div class="badge">-19.5%</div></div>
     <div class="card-body">
       <p class="card-name">Tommy Hilfiger 男多口袋外套</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $1,599</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -2843,7 +2748,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
       
       
       <div class="card-price">
-        <span class="orig">$299</span><span class='arrow'>→</span>
+        <span class="orig"></span>
         <span class="sale">$299</span>
       </div>
       <p class="card-save"></p>
@@ -2858,7 +2763,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/hfe/hed/467458634678302.jpg" alt="Insta360 GO Ultra 運動攝影機套裝組" loading="lazy" onerror="this.style.display='none'"><div class="badge">-8.1%</div></div>
     <div class="card-body">
       <p class="card-name">Insta360 GO Ultra 運動攝影機套裝組</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $10,599</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -2915,7 +2820,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h1f/h57/417417250242590.jpg" alt="Lole 瑜珈墊含彈力帶" loading="lazy" onerror="this.style.display='none'"><div class="badge">-20.0%</div></div>
     <div class="card-body">
       <p class="card-name">Lole 瑜珈墊含彈力帶</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $479</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -3200,7 +3105,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/hd7/h2f/492247863885854.jpg" alt="聖誕玩偶音樂裝飾 2件組 / 3歲以上" loading="lazy" onerror="this.style.display='none'"><div class="badge">-70.2%</div></div>
     <div class="card-body">
       <p class="card-name">聖誕玩偶音樂裝飾 2件組 / 3歲以上</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $775</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       <p class="deal-period">📅 2026/12/21(一)-2027/01/17</p>
       <div class="card-price">
@@ -3289,25 +3194,6 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
   </a>
   <button class="change-cat-btn" onclick="openCatModal('p_128124','__服飾寢具','La Belle 雙人加大 300織純棉刺繡被套床包 4件組 180公分 X 186公分','https://www.costco.com.tw/Furniture-Kitchen/Bedding/Sheets-Pillowcases/La-Belle-300-Thread-Count-100-Cotton-Embroidery-4-Piece-Duvet-Set-180-cm-X-186-cm/p/128124-B')" title="修改分類（需登入）">✏️</button>
   
-</div>
-<div class="card" id="p_152339" data-cat="__其他" data-deal="hotbuys">
-  <a href="https://www.costco.com.tw/p/152339" target="_blank" rel="noopener" class="card-link">
-    <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h85/h9f/401755727888414.jpg" alt="OSRAM 歐司朗德勒斯登護眼檯燈" loading="lazy" onerror="this.style.display='none'"><div class="badge">-20.0</div><a class="src-icon" href="https://www.daybuy.tw/costco/290420/" target="_blank" onclick="event.stopPropagation()" title="daybuy 情報">📰</a></div>
-    <div class="card-body">
-      <p class="card-name">OSRAM 歐司朗德勒斯登護眼檯燈</p>
-      <span class="deal-type-badge badge-hot">⏰ 限時優惠</span><span class="deal-type-badge badge-hidden" title="人工confirm的賣場隱藏優惠，折扣可能隨時異動">🏪 賣場隱藏</span><span class="sighting-live-tag" title="價格來自賣場價牌照片（點💬看原文照片）">🏪 現場特價目擊</span>
-      
-      
-      <div class="card-price">
-        <span class="orig">$2,999</span><span class='arrow'>→</span>
-        <span class="sale">$2,399</span>
-      </div>
-      <p class="card-save">省 $600</p>
-      
-    </div>
-  </a>
-  <button class="change-cat-btn" onclick="openCatModal('p_152339','__其他','OSRAM 歐司朗德勒斯登護眼檯燈','https://www.costco.com.tw/p/152339')" title="修改分類（需登入）">✏️</button>
-  <a class="daybuy-link official-link" href="https://www.costco.com.tw/p/152339" target="_blank" onclick="event.stopPropagation()">🛒 好市多官網</a><a class="daybuy-link" href="https://www.daybuy.tw/costco/290420/" target="_blank" onclick="event.stopPropagation()">📰 daybuy 情報頁</a>
 </div>
 <div class="card" id="p_126399" data-cat="__服飾寢具" data-deal="coupon">
   <a href="https://www.costco.com.tw/Furniture-Kitchen/Bedding/Sheets-Pillowcases/La-Belle-300-Thread-Count-Cotton-Embroidered-Duvet-4-Piece-Set-150-cm-X-186-cm/p/126399-B" target="_blank" rel="noopener" class="card-link">
@@ -3789,7 +3675,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h9f/h86/501514809868318.jpg" alt="ETUDE 裸瓷光濾鏡氣墊粉餅組" loading="lazy" onerror="this.style.display='none'"><div class="badge">-20.0%</div></div>
     <div class="card-body">
       <p class="card-name">ETUDE 裸瓷光濾鏡氣墊粉餅組</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $799</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -4074,7 +3960,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h61/he0/399196798910494.jpg" alt="曼秀雷敦 Acnes 積雪草舒緩修護棉片 70片 X 2入" loading="lazy" onerror="this.style.display='none'"><div class="badge">-20.0%</div><a class="src-icon" href="https://www.daybuy.tw/costco/243978/" target="_blank" onclick="event.stopPropagation()" title="daybuy 情報">📰</a></div>
     <div class="card-body">
       <p class="card-name">曼秀雷敦 Acnes 積雪草舒緩修護棉片 70片 X 2入</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $585</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -4093,7 +3979,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h3e/h08/501514809933854.jpg" alt="ETUDE PDRN 養膚BB霜組合" loading="lazy" onerror="this.style.display='none'"><div class="badge">-20.5%</div></div>
     <div class="card-body">
       <p class="card-name">ETUDE PDRN 養膚BB霜組合</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $559</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -4340,7 +4226,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/hcf/h3d/185159079952414.jpg" alt="trunature 瑪卡750毫克膠囊 180粒" loading="lazy" onerror="this.style.display='none'"><div class="badge">-19.2%</div></div>
     <div class="card-body">
       <p class="card-name">trunature 瑪卡750毫克膠囊 180粒</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $559</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -4378,7 +4264,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/hba/h23/505689170903070.jpg" alt="Weatherproof Vintage 女燈芯絨背心" loading="lazy" onerror="this.style.display='none'"><div class="badge">-20.0%</div></div>
     <div class="card-body">
       <p class="card-name">Weatherproof Vintage 女燈芯絨背心</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $469</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -4454,7 +4340,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h68/hdc/492430100037662.jpg" alt="Hilary Radley 女直筒寬褲" loading="lazy" onerror="this.style.display='none'"><div class="badge">-20.0%</div></div>
     <div class="card-body">
       <p class="card-name">Hilary Radley 女直筒寬褲</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $469</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -4492,7 +4378,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/hc7/h99/488919043244062.jpg" alt="Tailor Vintage 女工裝束口長褲" loading="lazy" onerror="this.style.display='none'"><div class="badge">-22.5%</div></div>
     <div class="card-body">
       <p class="card-name">Tailor Vintage 女工裝束口長褲</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $399</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -4910,7 +4796,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h69/hc6/51290120126494.jpg" alt="Scotch-Brite 百利 強效免手洗魔布拖把 加大版 附補充布 3片" loading="lazy" onerror="this.style.display='none'"><div class="badge">-19.1%</div><a class="src-icon" href="https://www.daybuy.tw/costco/42057/" target="_blank" onclick="event.stopPropagation()" title="daybuy 情報">📰</a></div>
     <div class="card-body">
       <p class="card-name">Scotch-Brite 百利 強效免手洗魔布拖把 加大版 附補充布 3片</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $469</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       <p class="deal-period">📅 2026/12/21(一)-2027/01/17</p>
       <div class="card-price">
@@ -5176,7 +5062,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/he7/h02/29596038725662.jpg" alt="口福不淺 有機雙麻派 25公克 X 20入" loading="lazy" onerror="this.style.display='none'"><div class="badge">-19.1%</div></div>
     <div class="card-body">
       <p class="card-name">口福不淺 有機雙麻派 25公克 X 20入</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $319</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       <p class="deal-period">📅 2026/12/21(一)-2027/01/17</p>
       <div class="card-price">
@@ -5252,7 +5138,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/h19/hb2/381454903967774.jpg" alt="CJ Bibigo 韓式辣炒年糕 1080公克" loading="lazy" onerror="this.style.display='none'"><div class="badge">-18.3%</div></div>
     <div class="card-body">
       <p class="card-name">CJ Bibigo 韓式辣炒年糕 1080公克</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="sighting-live-tag" title="賣場現場另有不同優惠價，點💬看價牌照片">🏪 現場 $255</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span>
       
       
       <div class="card-price">
@@ -5304,44 +5190,6 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
   <button class="change-cat-btn" onclick="openCatModal('p_251225','__其他','多力多滋 聖誕大餐派對箱 143公克 X 6包','https://www.costco.com.tw/Food-Dining/Snacks/Cookies-Chips/Doritos-Christmas-Party-Box-143-g-X-6-Pack/p/251225')" title="修改分類（需登入）">✏️</button>
   <a class="daybuy-link official-link" href="https://www.costco.com.tw/p/251225" target="_blank" onclick="event.stopPropagation()">🛒 好市多官網</a><a class="daybuy-link" href="https://www.daybuy.tw/costco/215734/" target="_blank" onclick="event.stopPropagation()">📰 daybuy 情報頁</a>
 </div>
-<div class="card" id="p_117497" data-cat="__食品飲料" data-deal="coupon">
-  <a href="https://www.costco.com.tw/p/117497" target="_blank" rel="noopener" class="card-link">
-    <div class="card-img"><img src="https://www.daybuy.tw/wp-content/uploads/2011/07/20261209_012308481_iOS.jpg?v=1796810658" alt="好市多冷藏熟食區超實用的富統切片火腿" loading="lazy" onerror="this.style.display='none'"><div class="badge">-20.8%</div><a class="src-icon" href="https://www.daybuy.tw/costco/36869/" target="_blank" onclick="event.stopPropagation()" title="daybuy 情報">📰</a></div>
-    <div class="card-body">
-      <p class="card-name">好市多冷藏熟食區超實用的富統切片火腿</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="deal-type-badge badge-hidden" title="人工confirm的賣場隱藏優惠，折扣可能隨時異動">🏪 賣場隱藏</span>
-      
-      <p class="deal-period">📅 2026.12.07~2026.12.20<span class="confirm-date-hint" title="此折扣為人工confirm的暫時性資料，僅代表12/14當時確認狀態，可能已變動">🕐 12/14確認</span></p>
-      <div class="card-price">
-        <span class="orig">$265</span><span class='arrow'>→</span>
-        <span class="sale">$210</span>
-      </div>
-      <p class="card-save">省 $55</p>
-      <p class="history">🕐 距上次折扣 7 天</p>
-    </div>
-  </a>
-  <button class="change-cat-btn" onclick="openCatModal('p_117497','__食品飲料','好市多冷藏熟食區超實用的富統切片火腿','https://www.costco.com.tw/p/117497')" title="修改分類（需登入）">✏️</button>
-  <a class="daybuy-link official-link" href="https://www.costco.com.tw/p/117497" target="_blank" onclick="event.stopPropagation()">🛒 好市多官網</a><a class="daybuy-link" href="https://www.daybuy.tw/costco/36869/" target="_blank" onclick="event.stopPropagation()">📰 daybuy 情報頁</a>
-</div>
-<div class="card" id="p_706826" data-cat="__食品飲料" data-deal="coupon">
-  <a href="https://www.daybuy.tw/costco/156035/" target="_blank" rel="noopener" class="card-link">
-    <div class="card-img"><img src="https://www.daybuy.tw/wp-content/uploads/2024/11/20260907_033203367_iOS.jpg?v=1788770172" alt="韓國麝香葡萄" loading="lazy" onerror="this.style.display='none'"><div class="badge">-5.9%</div><a class="src-icon" href="https://www.daybuy.tw/costco/156035/" target="_blank" onclick="event.stopPropagation()" title="daybuy 情報">📰</a></div>
-    <div class="card-body">
-      <p class="card-name">韓國麝香葡萄</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="deal-type-badge badge-hidden" title="人工confirm的賣場隱藏優惠，折扣可能隨時異動">🏪 賣場隱藏</span>
-      
-      <p class="deal-period">📅 2026.10.30~2026.11.22<span class="confirm-date-hint" title="此折扣為人工confirm的暫時性資料，僅代表11/23當時確認狀態，可能已變動">🕐 11/23確認</span></p>
-      <div class="card-price">
-        <span class="orig">$849</span><span class='arrow'>→</span>
-        <span class="sale">$799</span>
-      </div>
-      <p class="card-save">省 $50</p>
-      <p class="history">🕐 距上次折扣 28 天</p>
-    </div>
-  </a>
-  <button class="change-cat-btn" onclick="openCatModal('p_706826','__食品飲料','韓國麝香葡萄','https://www.daybuy.tw/costco/156035/')" title="修改分類（需登入）">✏️</button>
-  <a class="daybuy-link official-link" href="https://www.costco.com.tw/p/706826" target="_blank" onclick="event.stopPropagation()">🛒 好市多官網</a><a class="daybuy-link" href="https://www.daybuy.tw/costco/156035/" target="_blank" onclick="event.stopPropagation()">📰 daybuy 情報頁</a>
-</div>
 <div class="card" id="p_117731" data-cat="__食品飲料" data-deal="coupon">
   <a href="https://www.costco.com.tw/Food-Dining/Snacks/Cookies-Chips/Hwa-Yuan-Potato-Chips-Sour-Cream-Onion-Flavor-500-g/p/117731" target="_blank" rel="noopener" class="card-link">
     <div class="card-img"><img src="https://www.costco.com.tw/medias/sys_master/images/hed/h3b/34118063915038.jpg" alt="華元 薯格格酸奶洋蔥口味 500公克" loading="lazy" onerror="this.style.display='none'"><div class="badge">-19.0%</div></div>
@@ -5366,7 +5214,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
     <div class="card-img"><img src="https://static.daybuy.tw/wp-content/uploads/2025/09/20260617_015443244_iOS.jpg" alt="ThermoFlask 不鏽鋼真空食物燜燒罐 591毫升 X 2件組" loading="lazy" onerror="this.style.display='none'"><a class="src-icon" href="https://www.daybuy.tw/costco/207055/" target="_blank" onclick="event.stopPropagation()" title="daybuy 情報">📰</a></div>
     <div class="card-body">
       <p class="card-name">ThermoFlask 不鏽鋼真空食物燜燒罐 591毫升 X 2件組</p>
-      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="deal-type-badge badge-hidden" title="人工confirm的賣場隱藏優惠，折扣可能隨時異動">🏪 賣場隱藏</span>
+      <span class="deal-type-badge badge-coup">🏷️ 精選優惠</span><span class="deal-type-badge badge-hidden" title="人工confirm的賣場隱藏優惠，折扣可能隨時異動">🏪 賣場隱藏</span><span class="sighting-live-tag" style="background:#fee2e2;color:#991b1b" title="來源價格未經官網驗證，售價可能是單件價或單位價">⚠️ 價格待確認</span>
       
       
       <div class="card-price">
@@ -5401,7 +5249,7 @@ footer{text-align:center;padding:20px;font-size:.72rem;color:var(--sub)}
   </div>
 </div>
 
-<footer>🤖 Hermes Agent 自動整理｜資料來源：costco.com.tw｜更新：2026-12-21 09:29<br>🏪=賣場同售 📰=daybuy情報 ✏️=登入後可修改分類</footer>
+<footer>🤖 Hermes Agent 自動整理｜資料來源：costco.com.tw｜更新：2026-12-21 11:07<br>🏪=賣場同售 📰=daybuy情報 ✏️=登入後可修改分類</footer>
 
 <!-- 分類 Modal -->
 <div class="modal-overlay" id="catModal" onclick="if(event.target===this)closeModal()">
